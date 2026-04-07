@@ -1,0 +1,136 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - complementary [ref=e3]:
+      - generic [ref=e4]:
+        - generic [ref=e5]: 
+        - heading "GudangKu" [level=2] [ref=e6]
+      - navigation [ref=e7]:
+        - link " Dashboard" [ref=e8] [cursor=pointer]:
+          - /url: index.html
+          - generic [ref=e9]: 
+          - generic [ref=e10]: Dashboard
+        - link " Data Stok" [ref=e11] [cursor=pointer]:
+          - /url: /pages/data-stok.html
+          - generic [ref=e12]: 
+          - generic [ref=e13]: Data Stok
+        - link " Riwayat" [ref=e14] [cursor=pointer]:
+          - /url: /pages/riwayat.html
+          - generic [ref=e15]: 
+          - generic [ref=e16]: Riwayat
+        - link " Pengaturan" [ref=e17] [cursor=pointer]:
+          - /url: /pages/pengaturan.html
+          - generic [ref=e18]: 
+          - generic [ref=e19]: Pengaturan
+    - main [ref=e20]:
+      - generic [ref=e21]:
+        - generic [ref=e22]:
+          - heading "Monitoring Stok Makanan" [level=1] [ref=e23]
+          - paragraph [ref=e24]: Kelola persediaan barang dengan mudah
+        - generic [ref=e26]:
+          - generic [ref=e28]: 
+          - generic [ref=e29]: Admin Gudang
+      - generic [ref=e30]:
+        - generic [ref=e31]:
+          - generic [ref=e33]: 
+          - generic [ref=e34]:
+            - heading "Total Barang" [level=3] [ref=e35]
+            - paragraph [ref=e36]: "3"
+        - generic [ref=e37]:
+          - generic [ref=e39]: 
+          - generic [ref=e40]:
+            - heading "Stok Aman" [level=3] [ref=e41]
+            - paragraph [ref=e42]: "2"
+        - generic [ref=e43]:
+          - generic [ref=e45]: 
+          - generic [ref=e46]:
+            - heading "Stok Menipis" [level=3] [ref=e47]
+            - paragraph [ref=e48]: "0"
+        - generic [ref=e49]:
+          - generic [ref=e51]: 
+          - generic [ref=e52]:
+            - heading "Hampir Kedaluwarsa" [level=3] [ref=e53]
+            - paragraph [ref=e54]: "1"
+      - generic [ref=e55]:
+        - generic [ref=e56]:
+          - heading "Daftar Persediaan" [level=2] [ref=e57]
+          - generic [ref=e58]:
+            - generic [ref=e59]:
+              - generic [ref=e60]: 
+              - textbox "Cari barang..." [ref=e61]
+            - button " Tambah Barang" [ref=e62] [cursor=pointer]:
+              - generic [ref=e63]: 
+              - text: Tambah Barang
+        - table [ref=e65]:
+          - rowgroup [ref=e66]:
+            - row "Kode Nama Barang Kategori Jumlah Satuan Tgl Kedaluwarsa Status Aksi" [ref=e67]:
+              - columnheader "Kode" [ref=e68]
+              - columnheader "Nama Barang" [ref=e69]
+              - columnheader "Kategori" [ref=e70]
+              - columnheader "Jumlah" [ref=e71]
+              - columnheader "Satuan" [ref=e72]
+              - columnheader "Tgl Kedaluwarsa" [ref=e73]
+              - columnheader "Status" [ref=e74]
+              - columnheader "Aksi" [ref=e75]
+          - rowgroup [ref=e76]:
+            - row "BRG-001 Beras Premium Bahan Pokok 50 Kg 31 Des 2027 Aman  " [ref=e77]:
+              - cell "BRG-001" [ref=e78]:
+                - strong [ref=e79]: BRG-001
+              - cell "Beras Premium" [ref=e80]
+              - cell "Bahan Pokok" [ref=e81]
+              - cell "50" [ref=e82]
+              - cell "Kg" [ref=e83]
+              - cell "31 Des 2027" [ref=e84]
+              - cell "Aman" [ref=e85]
+              - cell " " [ref=e86]:
+                - generic [ref=e87]:
+                  - button "" [ref=e88] [cursor=pointer]:
+                    - generic [ref=e89]: 
+                  - button "" [ref=e90] [cursor=pointer]:
+                    - generic [ref=e91]: 
+            - row "BRG-002 Minyak Goreng Bahan Pokok 15 Liter 20 Mei 2026 Aman  " [ref=e92]:
+              - cell "BRG-002" [ref=e93]:
+                - strong [ref=e94]: BRG-002
+              - cell "Minyak Goreng" [ref=e95]
+              - cell "Bahan Pokok" [ref=e96]
+              - cell "15" [ref=e97]
+              - cell "Liter" [ref=e98]
+              - cell "20 Mei 2026" [ref=e99]
+              - cell "Aman" [ref=e100]
+              - cell " " [ref=e101]:
+                - generic [ref=e102]:
+                  - button "" [ref=e103] [cursor=pointer]:
+                    - generic [ref=e104]: 
+                  - button "" [ref=e105] [cursor=pointer]:
+                    - generic [ref=e106]: 
+            - row "BRG-003 Daging Ayam Daging & Ikan 5 Kg 25 Mar 2026 Kedaluwarsa  " [ref=e107]:
+              - cell "BRG-003" [ref=e108]:
+                - strong [ref=e109]: BRG-003
+              - cell "Daging Ayam" [ref=e110]
+              - cell "Daging & Ikan" [ref=e111]
+              - cell "5" [ref=e112]
+              - cell "Kg" [ref=e113]
+              - cell "25 Mar 2026" [ref=e114]
+              - cell "Kedaluwarsa" [ref=e115]
+              - cell " " [ref=e116]:
+                - generic [ref=e117]:
+                  - button "" [ref=e118] [cursor=pointer]:
+                    - generic [ref=e119]: 
+                  - button "" [ref=e120] [cursor=pointer]:
+                    - generic [ref=e121]: 
+        - text: 
+  - option "Pilih Kategori" [disabled] [selected]
+  - option "Bahan Pokok"
+  - option "Sayur & Buah"
+  - option "Daging & Ikan"
+  - option "Bumbu Dapur"
+  - option "Minuman"
+  - option "Kue & Roti"
+  - option "Lainnya"
+  - option "Pilih Satuan" [disabled] [selected]
+  - option "Kg"
+  - option "Gram"
+  - option "Liter"
+  - option "Pcs"
+  - option "Karton"
+  - option "Lusin"
+  - option "Pack"
