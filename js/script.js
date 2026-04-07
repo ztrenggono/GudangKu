@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const tubuhTabel = document.getElementById('tableBody');
     const statusKosong = document.getElementById('emptyState');
     const inputPencarian = document.getElementById('searchInput');
+    const kontainerTabel = document.querySelector('.table-container');
     
     // Elemen statistik
     const tampilanTotalBarang = document.getElementById('totalItems');
@@ -269,10 +270,10 @@ document.addEventListener('DOMContentLoaded', () => {
         );
 
         if (barangTersaring.length === 0) {
-            tubuhTabel.parentNode.style.display = 'none';
+            kontainerTabel.style.display = 'none';
             statusKosong.style.display = 'block';
         } else {
-            tubuhTabel.parentNode.style.display = 'table';
+            kontainerTabel.style.display = 'block';
             statusKosong.style.display = 'none';
             
             barangTersaring.forEach(barang => {
@@ -280,14 +281,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 const baris = document.createElement('tr');
                 const isBarisPertama = tubuhTabel.children.length === 0;
                 baris.innerHTML = `
-                    <td><strong>${barang.code}</strong></td>
-                    <td>${barang.name}</td>
-                    <td>${barang.category}</td>
-                    <td>${barang.quantity}</td>
-                    <td>${barang.unit}</td>
-                    <td>${formatTanggal(barang.expiry)}</td>
-                    <td><span class="badge ${status.class}" ${isBarisPertama ? 'id="demo-first-status-badge"' : ''}>${status.label}</span></td>
-                    <td>
+                    <td data-label="Kode"><strong>${barang.code}</strong></td>
+                    <td data-label="Nama Barang">${barang.name}</td>
+                    <td data-label="Kategori">${barang.category}</td>
+                    <td data-label="Jumlah">${barang.quantity}</td>
+                    <td data-label="Satuan">${barang.unit}</td>
+                    <td data-label="Tgl Kedaluwarsa">${formatTanggal(barang.expiry)}</td>
+                    <td data-label="Status"><span class="badge ${status.class}" ${isBarisPertama ? 'id="demo-first-status-badge"' : ''}>${status.label}</span></td>
+                    <td data-label="Aksi">
                         <div class="action-cell">
                             <button class="icon-btn edit" ${isBarisPertama ? 'id="demo-first-edit-btn"' : ''} onclick="editBarang('${barang.id}')" title="Edit">
                                 <i class="ph ph-pencil-simple"></i>

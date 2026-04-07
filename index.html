@@ -17,11 +17,17 @@
 
 <body>
     <div class="app-container">
+        <div class="sidebar-backdrop" data-sidebar-backdrop></div>
         <!-- Sidebar -->
         <aside class="sidebar">
             <div class="sidebar-header">
-                <i class="ph-fill ph-package"></i>
-                <h2>GudangKu</h2>
+                <div class="sidebar-brand">
+                    <i class="ph-fill ph-package"></i>
+                    <h2>GudangKu</h2>
+                </div>
+                <button class="sidebar-close-btn" type="button" data-sidebar-close aria-label="Tutup navigasi">
+                    <i class="ph ph-x"></i>
+                </button>
             </div>
             <nav class="sidebar-nav">
                 <a href="index.html" class="nav-item active" id="demo-dashboard-nav">
@@ -52,6 +58,9 @@
                     <p>Kelola persediaan barang dengan mudah</p>
                 </div>
                 <div class="header-right">
+                    <button class="mobile-menu-btn" type="button" data-sidebar-open aria-label="Buka navigasi">
+                        <i class="ph ph-list"></i>
+                    </button>
                     <div class="user-profile">
                         <div class="avatar">
                             <i class="ph ph-user"></i>
@@ -245,6 +254,7 @@
     </div>
 
     <!-- Custom JS -->
+    <script src="js/app-shell.js"></script>
     <script src="js/script.js"></script>
     <script src="js/demo-tour.js"></script>
 </body>

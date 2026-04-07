@@ -186,14 +186,39 @@
         }
         
         .full-width { grid-column: span 2; }
+
+        @media (max-width: 960px) {
+            .page-content { padding: 20px; }
+            .settings-grid { grid-template-columns: 1fr; gap: 16px; }
+            .full-width { grid-column: span 1; }
+        }
+
+        @media (max-width: 720px) {
+            .page-content { padding: 16px; }
+            .settings-section { padding: 18px; }
+            .setting-item { flex-direction: column; align-items: flex-start; gap: 12px; }
+            .setting-item > *:last-child { width: 100%; }
+            .input-number, .danger-btn, .btn-simpan { width: 100%; justify-content: center; }
+            .success-toast {
+                left: 16px;
+                right: 16px;
+                bottom: 16px;
+            }
+        }
     </style>
 </head>
 <body>
     <div class="app-container">
+        <div class="sidebar-backdrop" data-sidebar-backdrop></div>
         <aside class="sidebar">
             <div class="sidebar-header">
-                <i class="ph-fill ph-package"></i>
-                <h2>GudangKu</h2>
+                <div class="sidebar-brand">
+                    <i class="ph-fill ph-package"></i>
+                    <h2>GudangKu</h2>
+                </div>
+                <button class="sidebar-close-btn" type="button" data-sidebar-close aria-label="Tutup navigasi">
+                    <i class="ph ph-x"></i>
+                </button>
             </div>
             <nav class="sidebar-nav">
                 <a href="../index.html" class="nav-item">
@@ -222,6 +247,9 @@
                     <p>Kustomisasi aplikasi sesuai kebutuhan</p>
                 </div>
                 <div class="header-right">
+                    <button class="mobile-menu-btn" type="button" data-sidebar-open aria-label="Buka navigasi">
+                        <i class="ph ph-list"></i>
+                    </button>
                     <div class="user-profile">
                         <div class="avatar"><i class="ph ph-user"></i></div>
                         <span class="user-name">Admin Gudang</span>
@@ -304,7 +332,7 @@
                                 <h4>Tema</h4>
                                 <p>Pilih tema warna aplikasi</p>
                             </div>
-                            <select style="padding: 8px 12px; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-size: 0.875rem;">
+                            <select id="themeSelect" style="padding: 8px 12px; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-size: 0.875rem;">
                                 <option value="light">Terang</option>
                                 <option value="dark">Gelap</option>
                                 <option value="auto">Otomatis</option>
@@ -316,7 +344,7 @@
                                 <h4>Tampilan Tabel</h4>
                                 <p>Jumlah data per halaman</p>
                             </div>
-                            <select style="padding: 8px 12px; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-size: 0.875rem;">
+                            <select id="itemsPerPageSelect" style="padding: 8px 12px; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-size: 0.875rem;">
                                 <option value="10">10</option>
                                 <option value="25" selected>25</option>
                                 <option value="50">50</option>
@@ -389,6 +417,7 @@
         <span>Pengaturan berhasil disimpan!</span>
     </div>
 
+    <script src="../js/app-shell.js"></script>
     <script>
         const KUNCI_PENGATURAN = 'GUDANG_PENGATURAN';
         
@@ -411,6 +440,8 @@
             document.getElementById('notifyEmail').checked = settings.notifyEmail;
             document.getElementById('lowStockThreshold').value = settings.lowStockThreshold;
             document.getElementById('expiryThreshold').value = settings.expiryThreshold;
+            document.getElementById('themeSelect').value = settings.theme;
+            document.getElementById('itemsPerPageSelect').value = String(settings.itemsPerPage);
         }
         
         function saveSettings() {
@@ -420,8 +451,8 @@
                 notifyEmail: document.getElementById('notifyEmail').checked,
                 lowStockThreshold: parseInt(document.getElementById('lowStockThreshold').value),
                 expiryThreshold: parseInt(document.getElementById('expiryThreshold').value),
-                theme: 'light',
-                itemsPerPage: 25
+                theme: document.getElementById('themeSelect').value,
+                itemsPerPage: parseInt(document.getElementById('itemsPerPageSelect').value)
             };
             
             localStorage.setItem(KUNCI_PENGATURAN, JSON.stringify(settings));

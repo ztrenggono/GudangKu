@@ -164,14 +164,35 @@
         }
         
         .no-data i { font-size: 48px; margin-bottom: 16px; color: var(--border-color); }
+
+        @media (max-width: 960px) {
+            .page-content { padding: 20px; }
+            .history-stats { grid-template-columns: 1fr; gap: 16px; }
+            .filter-section .search-box { width: 100%; }
+        }
+
+        @media (max-width: 720px) {
+            .page-content { padding: 16px; }
+            .timeline { padding-left: 20px; }
+            .timeline::before { left: 7px; }
+            .timeline-item::before { left: -20px; }
+            .timeline-header { flex-direction: column; gap: 10px; }
+            .timeline-title { align-items: flex-start; flex-direction: column; gap: 8px; }
+        }
     </style>
 </head>
 <body>
     <div class="app-container">
+        <div class="sidebar-backdrop" data-sidebar-backdrop></div>
         <aside class="sidebar">
             <div class="sidebar-header">
-                <i class="ph-fill ph-package"></i>
-                <h2>GudangKu</h2>
+                <div class="sidebar-brand">
+                    <i class="ph-fill ph-package"></i>
+                    <h2>GudangKu</h2>
+                </div>
+                <button class="sidebar-close-btn" type="button" data-sidebar-close aria-label="Tutup navigasi">
+                    <i class="ph ph-x"></i>
+                </button>
             </div>
             <nav class="sidebar-nav">
                 <a href="../index.html" class="nav-item">
@@ -200,6 +221,9 @@
                     <p>Lihat semua aktivitas perubahan data</p>
                 </div>
                 <div class="header-right">
+                    <button class="mobile-menu-btn" type="button" data-sidebar-open aria-label="Buka navigasi">
+                        <i class="ph ph-list"></i>
+                    </button>
                     <div class="user-profile">
                         <div class="avatar"><i class="ph ph-user"></i></div>
                         <span class="user-name">Admin Gudang</span>
@@ -279,6 +303,7 @@
         </main>
     </div>
 
+    <script src="../js/app-shell.js"></script>
     <script>
         const KUNCI_RIWAYAT = 'GUDANG_RIWAYAT_DATA';
         
@@ -364,7 +389,7 @@
                         <div class="timeline-header">
                             <div class="timeline-title">
                                 <h3>${entry.itemName}</h3>
-                                <span class="timeline-badge ${entry.action.toLowerCase()}">${entry.action}</span>
+                                <span class="timeline-badge ${actionClass[entry.action] || ''}">${entry.action}</span>
                             </div>
                             <span class="timeline-time">${formatRelativeTime(entry.timestamp)}</span>
                         </div>
